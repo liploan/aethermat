@@ -19,7 +19,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Premium dark theme and high-contrast styling overrides
+# Premium slate dark theme and clean high-contrast styling overrides
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
@@ -34,46 +34,49 @@ st.markdown("""
         letter-spacing: -0.02em;
     }
     
-    /* Force high-contrast text globally */
+    /* General app text readability */
     .stApp {
-        background-color: #0B0F19;
-        color: #F8FAFC !important;
-    }
-    
-    /* Make all markdown, labels, and text bright off-white */
-    .stMarkdown, p, span, label, div, li, th, td {
-        color: #F1F5F9 !important;
+        background-color: #0F172A;
+        color: #F8FAFC;
     }
     
     /* Subtitles and helper text */
     .muted-text {
-        color: #94A3B8 !important;
+        color: #94A3B8;
         font-size: 14px;
         font-weight: 300;
     }
     
-    /* Metric Card Container */
+    /* Metric Card Container (Tailwind Slate-800) */
     .metric-card {
-        background: rgba(30, 41, 59, 0.5);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background-color: #1E293B;
+        border: 1px solid #334155;
         border-radius: 12px;
         padding: 24px;
         margin-bottom: 20px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
     }
     
-    /* Specific overrides for widgets */
+    .metric-card p, .metric-card li, .metric-card th, .metric-card td {
+        color: #E2E8F0;
+    }
+    
+    .metric-card h1, .metric-card h2, .metric-card h3, .metric-card h4, .metric-card h5 {
+        color: #F8FAFC;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    
+    /* Widget Labels styling overrides */
     label[data-testid="stWidgetLabel"] p {
-        color: #E2E8F0 !important;
+        color: #F1F5F9 !important;
         font-weight: 500;
         font-size: 15px;
     }
     
     /* Metric overrides */
     [data-testid="stMetricValue"] {
-        color: #38BDF8 !important;
+        color: #0284C7 !important;
         font-size: 2.25rem !important;
         font-weight: 600 !important;
     }
@@ -85,38 +88,38 @@ st.markdown("""
     
     /* Tables and dataframes */
     .stDataFrame {
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid #334155;
         border-radius: 8px;
     }
     
     /* Primary buttons */
     .stButton>button {
-        background: linear-gradient(90deg, #06B6D4 0%, #0D9488 100%);
+        background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
         color: white !important;
         font-weight: 600;
         border: none;
         border-radius: 8px;
         padding: 0.6rem 2rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
         width: 100%;
         font-size: 16px;
     }
     
     .stButton>button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(6, 182, 212, 0.55);
-        background: linear-gradient(90deg, #0891B2 0%, #0F766E 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
+        background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
         color: white !important;
     }
     
     /* Tabs styling overrides */
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
-        background-color: rgba(30, 41, 59, 0.3);
+        background-color: #1E293B;
         padding: 8px;
         border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border: 1px solid #334155;
     }
     
     .stTabs [data-baseweb="tab"] {
@@ -129,12 +132,13 @@ st.markdown("""
     }
     
     .stTabs [aria-selected="true"] {
-        background-color: #1E293B !important;
+        background-color: #334155 !important;
         color: #38BDF8 !important;
         font-weight: 600;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 </style>
+
 """, unsafe_allow_html=True)
 
 # ----------------- SESSION STATE SETUP -----------------
